@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loja & Portfólio — Seu Nome</title>
+  <meta name="description" content="Loja online e portfólio para divulgar e vender seus trabalhos no Instagram e Mercado Livre." />
+  <!-- FAVICON (coloque seu favicon.ico na mesma pasta) -->
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    /* ---------- RESET SIMPLES ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#111}
+    a{color:inherit;text-decoration:none}
+
+    /* ---------- LAYOUT ---------- */
+    header{background:linear-gradient(90deg,#00000fff,#0b1220);color:#fff;padding:20px}
+    .container{max-width:1080px;margin:0 auto;padding:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+    nav{margin-left:auto}
+    nav a{color:#cbd5e1;margin-left:16px;font-weight:600}
+
+    /* ---------- HERO ---------- */
+    .hero{display:flex;gap:24px;align-items:center;padding:36px 0}
+    .hero-left{flex:1}
+    .hero-right{width:360px}
+    .cta{display:inline-block;background:#ef4444;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;margin-top:12px}
+
+    /* ---------- GRID DE PRODUTOS ---------- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+    .card{border:1px solid #e6e8eb;border-radius:12px;padding:12px;background:#fff;display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+    .card h4{margin:10px 0 6px;font-size:16px}
+    .card p{margin:0 0 10px;color:#475569;font-size:14px}
+    .price-row{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+    .btn-primary{background:#0ea5a3;color:#fff}
+    .btn-outline{background:transparent;border:1px solid #0ea5a3;color:#0ea5a3}
+
+    /* ---------- CART FLOATING ---------- */
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:#111;color:#fff;padding:12px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(2,6,23,0.4);display:flex;gap:8px;align-items:center}
+
+    /* ---------- MODAL ---------- */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);padding:24px}
+    .modal.open{display:flex}
+    .modal-card{background:#fff;border-radius:12px;max-width:720px;width:100%;padding:18px}
+
+    /* ---------- FOOTER ---------- */
+    footer{margin-top:34px;padding:28px 0;border-top:1px solid #e6e8eb}
+
+    /* ---------- RESPONSIVIDADE ---------- */
+    @media (max-width:720px){
+      .hero{flex-direction:column}
+      .hero-right{width:100%}
+      nav{display:none}
+    }
+
+    /* small helpers */
+    .muted{color:#64748b}
+    .gap{height:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center">
+      <div class="brand">
+        <img src="https://via.placeholder.com/150" alt="Logo placeholder"/>
+        <div>
+          <div style="font-weight:800">Alemão / 01_alema0</div>
+          <div class="muted" style="font-size:13px">Loja, serviços e portfólio</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1 style="margin:0;font-size:28px">Vendas, encomendas e divulgação — tudo em um lugar</h1>
+        <p class="muted">Divulgue no Instagram, direcione compradores pro Mercado Livre ou venda direto pelo site. Fácil de usar e editar em HTML/CSS/JS.</p>
+        <a class="cta" href="#produtos">Ver produtos</a>
+        <div class="gap"></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn btn-outline" id="openCatalog">Catálogo Completo (JSON)</button>
+          <a class="btn btn-primary" href="https://www.instagram.com/alemao__oficina?igsh=ZjN1eDBmaXVjMTA=" target="_blank">Visitar Instagram</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <!-- Mini galeria de imagens (substitua por suas fotos) -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <img src="../cel/imagem/Anúncio para Instagram de Loja de Roupas Vermelho e Amarelo.png" alt="preview" style="width:100%;height:120px;object-fit:cover;border-radius:8px"/>
+          <img src="../cel/imagem/Anúncio para Instagram de Loja de Roupas Vermelho e Amarelo.png" alt="preview" style="width:100%;height:120px;object-fit:cover;border-radius:8px"/>
+          <img src="../cel/imagem/Anúncio para Instagram de Loja de Roupas Vermelho e Amarelo.png" alt="preview" style="width:100%;height:120px;object-fit:cover;border-radius:8px"/>
+          <img src="../cel/imagem/Anúncio para Instagram de Loja de Roupas Vermelho e Amarelo.png" alt="preview" style="width:100%;height:120px;object-fit:cover;border-radius:8px"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+      <h2>Produtos</h2>
+      <p class="muted">Clique em um produto para ver detalhes, compartilhar no Instagram ou abrir o link do Mercado Livre.</p>
+
+      <div class="grid" id="productsGrid">
+        <!-- cards gerados por JavaScript -->
+      </div>
+
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" style="margin-top:28px">
+      <h3>Sobre mim</h3>
+      <p class="muted">Escreva aqui um parágrafo curto falando quem você é, o que faz e onde entrega. Exemplos: trabalhos sob encomenda, frete para todo Brasil, atendimento via WhatsApp.</p>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" style="margin-top:28px">
+      <h3>Contato</h3>
+      <p class="muted">Atendimento rápido pelo WhatsApp ou por e-mail.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://wa.me/5591999999999?text=Ol%C3%A1%2C+quero+saber+sobre+seus+trabalhos" target="_blank">WhatsApp</a>
+        <a class="btn btn-outline" href="mailto:seu@email.com">E-mail</a>
+        <a class="btn" style="border:1px solid #111" href="https://www.mercadolivre.com.br/perfil/SEU_PERFIL" target="_blank">Mercado Livre</a>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>
+          <strong>Seu Nome</strong>
+          <div class="muted">© <span id="year"></span> — Todos os direitos reservados</div>
+        </div>
+        <div class="muted">Feito com ❤ — Personalize este HTML com suas fotos e links</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- BOTÃO CARRINHO -->
+  <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">🛒 <span id="cartCount">0</span></button>
+
+  <!-- MODAL PARA DETALHES / COMPRAR -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div id="modalContent"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-outline" id="closeModal">Fechar</button>
+        <button class="btn btn-primary" id="addToCartBtn">Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- DADOS INICIAIS (substitua pelos seus produtos) ----------
+    const products = [
+      {
+        id: 'p1',
+        title: 'Quadro Decorativo A',
+        desc: 'Quadro 30x40cm - impressão premium',
+        price: 89.9,
+        
+        mlLink: 'https://www.mercadolivre.com.br/', // coloque o link do anúncio no Mercado Livre
+      },
+      {
+        id: 'p2',
+        title: 'Arte Digital B',
+        desc: 'Arquivo digital para usar em redes sociais',
+        price: 39.9,
+        img: 'https://via.placeholder.com/600x400/eee',
+        mlLink: 'https://www.mercadolivre.com.br/',
+      },
+      {
+        id: 'p3',
+        title: 'Kit Personalizado C',
+        desc: 'Kit com 3 itens exclusivos',
+        price: 149.9,
+        img: 'https://via.placeholder.com/600x400/ddd',
+        mlLink: 'https://www.mercadolivre.com.br/',
+      }
+    ];
+
+    const cart = {};
+
+    // ---------- RENDERIZA PRODUTOS ----------
+    const grid = document.getElementById('productsGrid');
+    function renderProducts(){
+      grid.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}"/>
+          <h4>${p.title}</h4>
+          <p>${p.desc}</p>
+          <div class="price-row">
+            <div class="price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-outline" data-ml="${p.mlLink}">Ver no ML</button>
+              <button class="btn btn-primary" data-id="${p.id}">Ver</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    renderProducts();
+
+    // ---------- MODAL ----------
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    let currentProduct = null;
+
+    grid.addEventListener('click', e => {
+      const mlBtn = e.target.closest('button[data-ml]');
+      if(mlBtn){
+        const url = mlBtn.getAttribute('data-ml');
+        window.open(url, '_blank');
+        return;
+      }
+      const viewBtn = e.target.closest('button[data-id]');
+      if(viewBtn){
+        const id = viewBtn.getAttribute('data-id');
+        openProductModal(id);
+      }
+    });
+
+    function openProductModal(id){
+      const p = products.find(x=>x.id===id);
+      currentProduct = p;
+      modalContent.innerHTML = `
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <img src="${p.img}" alt="${p.title}" style="width:200px;height:140px;object-fit:cover;border-radius:8px"/>
+          <div>
+            <h3 style="margin:0">${p.title}</h3>
+            <p class="muted">${p.desc}</p>
+            <div style="font-weight:800;margin-top:6px">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+            <div style="margin-top:8px"><a class="btn btn-outline" href="${p.mlLink}" target="_blank">Abrir no Mercado Livre</a></div>
+          </div>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    closeModal.addEventListener('click', ()=>modal.classList.remove('open'));
+
+    addToCartBtn.addEventListener('click', ()=>{
+      if(!currentProduct) return;
+      const id = currentProduct.id;
+      cart[id] = (cart[id]||0)+1;
+      updateCartCount();
+      modal.classList.remove('open');
+      alert('Produto adicionado ao carrinho. Abra o carrinho para finalizar.');
+    });
+
+    // ---------- CARRINHO ----------
+    const cartCount = document.getElementById('cartCount');
+    const openCart = document.getElementById('openCart');
+    openCart.addEventListener('click', showCart);
+
+    function updateCartCount(){
+      const total = Object.values(cart).reduce((s,n)=>s+n,0);
+      cartCount.textContent = total;
+    }
+
+    function showCart(){
+      // cria uma visão rápida do carrinho
+      let html = '<h3>Seu Carrinho</h3>';
+      if(Object.keys(cart).length===0){
+        html += '<p class="muted">Carrinho vazio — adicione produtos.</p>';
+        html += '<div style="text-align:right;margin-top:12px"><button class="btn btn-outline" id="closeCartView">Fechar</button></div>';
+      } else {
+        html += '<ul style="padding-left:20px">';
+        let total = 0;
+        for(const id of Object.keys(cart)){
+          const p = products.find(x=>x.id===id);
+          const qty = cart[id];
+          total += p.price*qty;
+          html += <li>${p.title} — ${qty} x R$ ${p.price.toFixed(2).replace('.',',')}</li>;
+        }
+        html += '</ul>';
+        html += <div style="font-weight:800;margin-top:8px">Total: R$ ${total.toFixed(2).replace('.',',')}</div>;
+        html += '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn btn-outline" id="closeCartView">Continuar comprando</button><button class="btn btn-primary" id="checkoutBtn">Finalizar (Email)</button></div>';
+      }
+
+      modalContent.innerHTML = html;
+      modal.classList.add('open');
+
+      // eventos dentro do modal para o carrinho
+      setTimeout(()=>{
+        const closeCartView = document.getElementById('closeCartView');
+        if(closeCartView) closeCartView.addEventListener('click', ()=>modal.classList.remove('open'));
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        if(checkoutBtn) checkoutBtn.addEventListener('click', checkout);
+      },0);
+    }
+
+    function checkout(){
+      // forma simples de checkout: abre o email com resumo do pedido
+      let body = 'Olá,%0A%0APedido solicitado através do site:%0A%0A';
+      let total = 0;
+      for(const id of Object.keys(cart)){
+        const p = products.find(x=>x.id===id);
+        const qty = cart[id];
+        total += p.price*qty;
+        body += ${p.title} - Quantidade: ${qty} - Preço unitário: R$ ${p.price.toFixed(2)}%0A;
+      }
+      body += %0ATotal: R$ ${total.toFixed(2)}%0A%0ADados do cliente:%0ANome:%0ATelefone:%0AEndereço:%0A%0A; 
+      const mailto = mailto:seu@email.com?subject=Pedido&body=${body};
+      window.location.href = mailto;
+    }
+
+    // ---------- OUTRAS AÇÕES ----------
+    document.getElementById('openCatalog').addEventListener('click', ()=>{
+      // mostra o JSON dos produtos para facilitar edição
+      const json = JSON.stringify(products,null,2);
+      modalContent.innerHTML = <h3>Catálogo (JSON)</h3><pre style="white-space:pre-wrap;max-height:400px;overflow:auto;background:#f8fafc;padding:12px;border-radius:8px">${json}</pre><div style="text-align:right;margin-top:12px"><button class=\"btn btn-outline\" id=\"closeCatalog\">Fechar</button></div>;
+      modal.classList.add('open');
+      setTimeout(()=>{document.getElementById('closeCatalog').addEventListener('click', ()=>modal.classList.remove('open'))},0);
+    });
+
+    // preencher ano
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // acessibilidade: fechar modal com ESC
+    document.addEventListener('keydown', e=>{
+      if(e.key==='Escape') modal.classList.remove('open');
+    });
+
+    // instrução: substitua imagens, preços e links do Mercado Livre nos objetos do array products
+  </script>
+</body>
+</html>
